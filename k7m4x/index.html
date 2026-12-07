@@ -50,8 +50,10 @@
   .task:disabled { opacity: .55; }
   #err { color: #ff8a80; padding: 0 20px; }
   /* копилка */
-  #bank { display: grid; grid-template-rows: 1fr auto; align-items: center; justify-items: center; padding: 12px 18px 18px; min-height: 0; }
-  #bank svg { height: 100%; min-height: 0; max-width: 100%; overflow: visible; }
+  #bank { display: grid; grid-template-rows: minmax(0, 1fr) auto; align-items: center; justify-items: center; padding: 12px 18px 18px; min-height: 0; }
+  /* банка в своей коробке: Safari не считает height:100% у svg в строке сетки, поэтому svg прижат к коробке абсолютно */
+  .jar { position: relative; width: 100%; height: 100%; min-height: 0; }
+  .jar svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
   .money { text-align: center; }
   .cap { font-size: 15px; color: var(--mute); font-weight: 700; letter-spacing: .5px; }
   .big { font-size: 64px; font-weight: 900; color: var(--gold); line-height: 1; letter-spacing: -1.5px;
@@ -69,11 +71,11 @@
                     82% { transform: translateY(-14px) scale(.95,1.05); } 100% { transform: none; } }
   @keyframes fly { to { transform: translateY(-520px) rotate(200deg); opacity: 0; } }
   /* фигурка цели */
-  #bot { position: relative; display: grid; grid-template-rows: 1fr auto; justify-items: center; min-height: 0; padding: 8px 10px 4px; }
+  #bot { position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; min-height: 0; padding: 8px 10px 4px; }
   #bot::before { content: ""; position: absolute; inset: -18px 12% 40px; pointer-events: none;
                  background: linear-gradient(180deg, rgba(140,190,255,.22), rgba(140,190,255,0) 85%);
                  clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%); }
-  #fig { position: relative; width: 100%; min-height: 0; }
+  #fig { position: relative; width: 100%; height: 100%; min-height: 0; }
   #fig img { position: absolute; inset: 4% 8% 9%; width: 84%; height: 87%; object-fit: contain; object-position: bottom; }
   #figDark { filter: brightness(0) drop-shadow(0 0 1px rgba(120,160,255,.6)); opacity: .92; }
   #figColor { clip-path: inset(100% 0 0 0); transition: clip-path 1.4s cubic-bezier(.2,.8,.2,1); filter: drop-shadow(0 0 0 transparent); }
@@ -150,7 +152,7 @@
 </section>
 
 <section id="bank" class="panel">
-  <svg viewBox="0 0 320 420" aria-label="Копилка">
+  <div class="jar"><svg viewBox="0 0 320 420" aria-label="Копилка">
     <defs>
       <linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#9fd4ff" stop-opacity=".22"/>
         <stop offset=".5" stop-color="#9fd4ff" stop-opacity=".06"/><stop offset="1" stop-color="#9fd4ff" stop-opacity=".2"/></linearGradient>
@@ -167,7 +169,7 @@
     <path d="M98 100 V160" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".25"/>
     <rect x="66" y="22" width="188" height="36" rx="12" fill="url(#lid)"/>
     <rect x="128" y="34" width="64" height="8" rx="4" fill="#0a1230" opacity=".7"/>
-  </svg>
+  </svg></div>
   <div class="money">
     <div class="cap">В КОПИЛКЕ</div>
     <div class="big" id="total">0 ₽</div>
