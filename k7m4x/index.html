@@ -463,8 +463,7 @@ async function fromSheet() {  // то же, что считает сервер �
   const on = (r, c) => (grid[r] || [])[c] === 'TRUE', mon = new Date(START.getTime() + (w - 1) * 7 * 864e5);
   const base = [...Array(7)].map((_, c) => [0, 1, 2, 3, 4, 5, 6].filter(r => on(r, c)).length);
   const extra = [...Array(7)].map((_, c) => [7, 8, 9, 10].filter(r => on(r, c)).length);
-  const past = c => new Date(mon.getTime() + c * 864e5) < today;
-  const days = base.map((b, c) => 20 * b + 18 * extra[c] - (past(c) ? 20 * (7 - b) : 0));
+  const days = base.map((b, c) => 20 * b + 18 * extra[c]);  // пропуски деньги не списывают (Рома 14.12.2026)
   const weeks = wk.map(r => +r[0] || 0);
   const spends = sp.filter(r => r[1]).map((r, k) => ({row: k + 2, date: r[0], sum: +r[1], what: r[2] || ''}));
   const done = weeks.slice(0, Math.floor(dayN / 7)), spentWeeks = weeks.map(() => 0);
